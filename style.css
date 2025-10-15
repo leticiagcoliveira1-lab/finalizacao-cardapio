@@ -1,0 +1,72 @@
+/* CSS aplicado aos sabores de cada item 
+Ex: Dentro da pizza, temos Pizza de calabresa,
+entre outros sabores. */
+.row > .col > label {
+    background-color: #f8f9fa;
+    /*  Faz a borda do cartão ficar arredondada. */
+    border-radius: 10px;
+    /* Aumenta o espaçamento entre o texto dos cartões
+    e a borda do cartão */
+    padding: 1rem;
+    /* Adiciona suavização para efeitos de transição */
+    transition: transform 0.2s;
+    /* Aumenta o espaçamento entre os sabores */
+    margin-bottom: 1rem;
+}
+
+.row > .col > label:hover {
+    /* adiciona o efeito de transção para
+    levantar para cima ao passar o mouse sob ele. */
+    transform: translateY(-5px);
+    /* Altera o cursor do mouse para ponteiro. */
+    cursor: pointer         ;
+}
+
+.container > .card {
+    /* Aumemta o espaçamento entre os cartões (ex: entre pizza salgada e doce) */
+    margin-bottom: 1rem;
+}
+.row > .col > label img {
+    /* Define a altura máxima da imagem */
+    max-height: 96px;
+    /* Define a largura mínima da imagem  */
+    width: 148px;
+}
+
+.form-check-input:checked {
+    /* Altera a cor das caixas de seleção para vermelho */
+    background-color: red;
+    border-color: red;
+}
+
+nav i {
+    /* Aumenta o tamanho do ícone de logo na navbar */
+    font-size: 48px;
+}
+
+/*'-------------------------------------
+CONTAINER
+Adiciona efeito de transição à direita 
+ao ocultar e exibir aos containeres.
+
+Nosso site possui dois contáiners: um para seleção de itens,
+e outro para a seção "Seu pedido", ao clicar no botão 
+"Ver carrinho", ele oculta o contáiner de seleção de itens 
+e exibe o container "Seu pedido"
+-----------------------------------------*/
+.container {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(100%); /* Começa fora da tel, á direita */
+    transition: opacity 0.5s ease-in-out transform 0.5s ease-in-out, visibility 0s 0.5s;
+    /* Transition: <propriedade> <duração> <função> <atraso> */
+}
+
+.container.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0); /* Move para a posição original */
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+/*-------------------------------------------
+FIM CONTAINER
